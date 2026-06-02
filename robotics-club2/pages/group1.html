@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Group 1 — Voltage Regulator | PCB Workshop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/workshop.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body class="group-page g1">
+
+  <div class="noise"></div>
+
+  <header class="site-header">
+    <a href="../index.html" class="back-link">← Back</a>
+    <div class="header-tag group-badge g1-badge">Group 01</div>
+  </header>
+
+  <main class="workshop-main">
+
+    <section class="workshop-hero">
+      <p class="hero-label">// pcb.project = voltage_regulator</p>
+      <h1>Voltage<br/><em>Regulator</em></h1>
+      <p class="workshop-desc">Step through a full KiCad workflow to design a 5V linear voltage regulator using the LM7805 — from schematic capture to a routed PCB ready for fabrication.</p>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="video-section">
+      <div class="section-label">// tutorial.video</div>
+      <div class="video-wrapper">
+        <iframe
+  src="https://www.youtube.com/embed/g877DLZUwMw"
+  frameborder="0"
+  allowfullscreen
+  style="position:absolute;inset:0;width:100%;height:100%;">
+</iframe>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="steps-section">
+      <div class="section-label">// workflow.steps</div>
+      <div class="steps-list">
+
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>New KiCad Project</h3>
+            <p>Open KiCad and create a new project. You'll get a <code>.kicad_pro</code>, <code>.kicad_sch</code>, and <code>.kicad_pcb</code> file. Open the Schematic Editor to begin.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Place the LM7805</h3>
+            <p>Search for <code>LM7805-TO220</code> in the symbol library. Place it centrally in the schematic. It has three pins: VI (input), GND, and VO (output).</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Add Protection Diode & Input Caps</h3>
+            <p>Place the <code>1N4007</code> diode in series before the LM7805 input for reverse polarity protection. Add C1 (0.22µF) as an input bypass cap and C3 (0.1µF) close to the VI pin.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Add Output Caps & Connectors</h3>
+            <p>Place C2 (10µF electrolytic) and C4 (0.1µF ceramic) on the output side. Add screw terminal J1 on the input and J2 on the output. Add <code>PWR_FLAG</code> symbols on VCC and GND nets to keep ERC happy.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">05</div>
+          <div class="step-body">
+            <h3>Assign Footprints</h3>
+            <p>Open the Footprint Assignment tool. Match each symbol to its physical package using the footprint table below. Pay attention to capacitor lead spacing.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">06</div>
+          <div class="step-body">
+            <h3>Update PCB & Place Components</h3>
+            <p>Open the PCB Editor → <strong>Tools → Update PCB from Schematic</strong>. Place the LM7805 centrally, diode before it, caps close to their respective IC pins, and screw terminals at the board edges.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">07</div>
+          <div class="step-body">
+            <h3>Route Traces</h3>
+            <p>Press <kbd>X</kbd> to start routing. Use ≥1mm width for power traces (VIN, VOUT, GND) and 0.5mm for others. Keep input and output paths short and direct.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">08</div>
+          <div class="step-body">
+            <h3>DRC + Export Gerbers</h3>
+            <p>Run the Design Rule Check — fix any errors. Then <strong>File → Fabrication Outputs → Gerbers</strong>. Export all copper layers plus the drill file. You're ready to order!</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTPRINTS TABLE -->
+    <section class="footprints-section">
+      <div class="section-label">// component.footprints</div>
+      <div class="fp-table-wrap">
+        <table class="fp-table">
+          <thead>
+            <tr>
+              <th>Ref</th>
+              <th>Component</th>
+              <th>Value</th>
+              <th>KiCad Footprint</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>J1</td>
+              <td>Input Screw Terminal</td>
+              <td>VIN / GND</td>
+              <td><code>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</code></td>
+            </tr>
+            <tr>
+              <td>J2</td>
+              <td>Output Screw Terminal</td>
+              <td>5V / GND</td>
+              <td><code>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</code></td>
+            </tr>
+            <tr>
+              <td>D1</td>
+              <td>Rectifier Diode</td>
+              <td>1N4007</td>
+              <td><code>Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</code></td>
+            </tr>
+            <tr>
+              <td>U1</td>
+              <td>Voltage Regulator</td>
+              <td>LM7805</td>
+              <td><code>Package_TO_SOT_THT:TO-220-3_Vertical</code></td>
+            </tr>
+            <tr>
+              <td>C1</td>
+              <td>Input Bypass Cap</td>
+              <td>0.22µF</td>
+              <td><code>Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</code></td>
+            </tr>
+            <tr>
+              <td>C2</td>
+              <td>Output Filter Cap</td>
+              <td>10µF</td>
+              <td><code>Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</code></td>
+            </tr>
+            <tr>
+              <td>C3</td>
+              <td>Input Ceramic Cap</td>
+              <td>0.1µF</td>
+              <td><code>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm</code></td>
+            </tr>
+            <tr>
+              <td>C4</td>
+              <td>Output Ceramic Cap</td>
+              <td>0.1µF</td>
+              <td><code>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section class="tips-section">
+      <div class="section-label">// workshop.tips</div>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="tip-icon">⚡</span>
+          <p>Place C1 and C3 as close as possible to the LM7805 VI pin — short traces reduce inductance and improve stability.</p>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">🔁</span>
+          <p>The 1N4007 protects against reverse polarity. Make sure the cathode band faces towards the LM7805 input.</p>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">📐</span>
+          <p>Leave at least 5mm clearance behind the TO-220 body in case a heatsink needs to be attached later.</p>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">🔍</span>
+          <p>Add <code>PWR_FLAG</code> symbols on your VCC and GND power nets — otherwise ERC will throw false errors.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a href="../index.html">← Back to groups</a>
+    <span class="footer-dot">·</span>
+    <span>Robotics Club PCB Workshop</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

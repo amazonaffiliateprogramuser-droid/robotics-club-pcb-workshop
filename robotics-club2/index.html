@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PCB Workshop — Robotics Club</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-mark">◈</span>
+      <span class="logo-text">Robotics Club</span>
+    </div>
+    <div class="header-tag">PCB Workshop Series</div>
+  </header>
+
+  <main class="home">
+
+    <section class="hero">
+      <p class="hero-label">// workshop.session_01</p>
+      <h1 class="hero-title">KiCad<br/><em>PCB Design</em><br/>Workshop</h1>
+      <p class="hero-sub">Two groups. Two boards. One session to build something real.</p>
+    </section>
+
+    <section class="group-select">
+      <p class="select-prompt">Select your group to begin →</p>
+      <div class="group-cards">
+
+        <a href="pages/group1.html" class="group-card" id="card1">
+          <div class="card-number">01</div>
+          <div class="card-content">
+            <h2>Voltage Regulator</h2>
+            <p>Design a 5V linear voltage regulator circuit using the LM7805 — place components, route traces, and generate your Gerber files.</p>
+            <ul class="card-tags">
+              <li>LM7805</li>
+              <li>1N4007</li>
+              <li>Through-hole</li>
+              <li>2-layer board</li>
+            </ul>
+          </div>
+          <div class="card-arrow">→</div>
+        </a>
+
+        <a href="pages/group2.html" class="group-card" id="card2">
+          <div class="card-number">02</div>
+          <div class="card-content">
+            <h2>Knight Chaser</h2>
+            <p>Build the Knight Rider-style LED chaser PCB — a 555 timer drives a CD4017 decade counter for a sweeping light effect across 10 LEDs.</p>
+            <ul class="card-tags">
+              <li>ICM7555</li>
+              <li>CD4017</li>
+              <li>10× LED</li>
+              <li>2-layer board</li>
+            </ul>
+          </div>
+          <div class="card-arrow">→</div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="workshop-info">
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Tool</span>
+          <span class="info-val">KiCad 8.x</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Level</span>
+          <span class="info-val">Beginner</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Duration</span>
+          <span class="info-val">~2 hrs</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Output</span>
+          <span class="info-val">Gerber Files</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Robotics Club · University PCB Workshop</span>
+    <span class="footer-dot">·</span>
+    <span id="footer-date"></span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

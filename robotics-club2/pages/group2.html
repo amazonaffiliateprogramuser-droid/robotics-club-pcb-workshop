@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Group 2 — Knight Chaser | PCB Workshop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/workshop.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body class="group-page g2">
+
+  <div class="noise"></div>
+
+  <header class="site-header">
+    <a href="../index.html" class="back-link">← Back</a>
+    <div class="header-tag group-badge g2-badge">Group 02</div>
+  </header>
+
+  <main class="workshop-main">
+
+    <section class="workshop-hero">
+      <p class="hero-label">// pcb.project = knight_chaser</p>
+      <h1>Knight<br/><em>Chaser</em></h1>
+      <p class="workshop-desc">Design the Knight Rider LED sequencer PCB in KiCad — an ICM7555 timer in astable mode clocks a CD4017 decade counter, sweeping 10 LEDs back and forth in a satisfying chase pattern.</p>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="video-section">
+      <div class="section-label">// tutorial.video</div>
+      <div class="video-wrapper">
+        <iframe
+  src="https://www.youtube.com/embed/Em4Wae-bwuw"
+  frameborder="0"
+  allowfullscreen
+  style="position:absolute;inset:0;width:100%;height:100%;">
+</iframe>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="steps-section">
+      <div class="section-label">// workflow.steps</div>
+      <div class="steps-list">
+
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>New KiCad Project</h3>
+            <p>Create a new KiCad project named <code>knight_chaser</code>. Open the Schematic Editor — you'll build the 555 oscillator and CD4017 counter sections separately, then wire them together.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Place the ICM7555 (Astable Mode)</h3>
+            <p>Search for <code>ICM7555xP</code> in the symbol library. Wire it in astable mode: connect RST and VCC to power, TRIG to THRES, and DISCH through RV1 (1kΩ pot) to VCC. C1 (10µF) sets the timing between THRES and GND. The OUT pin goes to the CD4017 CLK.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Place the CD4017 Decade Counter</h3>
+            <p>Place the <code>CD4017</code> symbol (U2). Connect CLK to the 555 OUT pin. Tie CKEN and Reset to GND (always enabled, no reset). Wire Q0–Q9 outputs — each goes through a resistor to an LED anode, with cathodes to GND. Connect Cout back to Reset for auto-loop if desired.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Add Timing Capacitor & Power</h3>
+            <p>Place C2 (10µF) as an additional timing/decoupling cap. Add the screw terminal J1 for power input (VCC / GND). Add power symbols and run ERC to check for errors.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">05</div>
+          <div class="step-body">
+            <h3>Assign Footprints</h3>
+            <p>Open the Footprint Assignment tool. Use the footprint table below to match each component to its physical package. Note the DIP-16 wide body for the CD4017.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">06</div>
+          <div class="step-body">
+            <h3>Update PCB & Place Components</h3>
+            <p>Open the PCB Editor → <strong>Tools → Update PCB from Schematic</strong>. Arrange the 10 LEDs in a single horizontal row across the top of the board — this is the key visual feature. Place the ICs below them, pot and caps nearby.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">07</div>
+          <div class="step-body">
+            <h3>Route Traces</h3>
+            <p>Press <kbd>X</kbd> to route. Use 1mm width for VCC/GND power rails, 0.5mm for signal traces. The LED row will have 10 parallel traces dropping down to resistors — keep them evenly spaced for a clean look.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">08</div>
+          <div class="step-body">
+            <h3>DRC + Export Gerbers</h3>
+            <p>Run DRC to catch any clearance or unconnected errors. Then <strong>File → Fabrication Outputs → Gerbers</strong>. Export all layers plus the drill file — ready to send to JLCPCB or PCBWay.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTPRINTS TABLE -->
+    <section class="footprints-section">
+      <div class="section-label">// component.footprints</div>
+      <div class="fp-table-wrap">
+        <table class="fp-table">
+          <thead>
+            <tr>
+              <th>Ref</th>
+              <th>Component</th>
+              <th>Value</th>
+              <th>KiCad Footprint</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>J1</td>
+              <td>Power Screw Terminal</td>
+              <td>VCC / GND</td>
+              <td><code>TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm</code></td>
+            </tr>
+            <tr>
+              <td>U1</td>
+              <td>CMOS Timer</td>
+              <td>ICM7555xP</td>
+              <td><code>Package_DIP:DIP-8_W7.62mm</code></td>
+            </tr>
+            <tr>
+              <td>U2</td>
+              <td>Decade Counter</td>
+              <td>CD4017</td>
+              <td><code>Package_DIP:DIP-16_W10.16mm</code></td>
+            </tr>
+            <tr>
+              <td>C1</td>
+              <td>Timing Capacitor</td>
+              <td>10µF</td>
+              <td><code>Capacitor_THT:CP_Radial_D6.3mm_P2.50mm</code></td>
+            </tr>
+            <tr>
+              <td>C2</td>
+              <td>Decoupling Capacitor</td>
+              <td>10µF</td>
+              <td><code>Capacitor_THT:CP_Radial_D6.3mm_P2.50mm</code></td>
+            </tr>
+            <tr>
+              <td>RV1</td>
+              <td>Speed Control Pot</td>
+              <td>1kΩ</td>
+              <td><code>Potentiometer_THT:Potentiometer_Bourns_3266W_Vertical</code></td>
+            </tr>
+            <tr>
+              <td>R1–R10</td>
+              <td>LED Current Resistors</td>
+              <td>330Ω</td>
+              <td><code>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></td>
+            </tr>
+            <tr>
+              <td>D1–D10</td>
+              <td>LEDs</td>
+              <td>5mm Red</td>
+              <td><code>LED_THT:LED_D5.0mm</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section class="tips-section">
+      <div class="section-label">// workshop.tips</div>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="tip-icon">💡</span>
+          <p>Line up D1–D10 with equal spacing in a single row — the PCB layout is the visual product, make it look intentional.</p>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">⏱️</span>
+          <p>RV1 (the potentiometer) controls the chase speed. Turning it changes the 555 timing RC constant — try different values to experiment.</p>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">📏</span>
+          <p>The CD4017 uses a wide DIP-16 body (<code>W10.16mm</code>) — make sure you select the correct wide footprint, not the standard narrow one.</p>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">🔌</span>
+          <p>Place C1 and C2 close to the VCC pins of both ICs to suppress switching noise from the decade counter outputs.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a href="../index.html">← Back to groups</a>
+    <span class="footer-dot">·</span>
+    <span>Robotics Club PCB Workshop</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
